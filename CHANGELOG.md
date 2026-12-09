@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v1.0.21: 2026-12-09
+
+* 利用 npm モジュールを最新化 (textlint v16.1.4、Vite v8.4.2、js-yaml v5.5.1、@types/node v26.6.11 など)
+* README のバッジを更新 (Vite v8.4、Rolldown v1.4)
+
 ## v1.0.20: 2026-11-26
 
 * `engines.node` を `>=22.12.0` に明示し、インストール・開発要件を [Docs Linter](https://github.com/stein2nd/docs-linter) と揃えた
