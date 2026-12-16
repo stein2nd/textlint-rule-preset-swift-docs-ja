@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v1.0.22: 2026-12-16
+
+* 利用 npm モジュールを最新化 (Vite v8.4.4、Rolldown v1.5.0、js-yaml v5.6.0、@types/node v26.6.12、@types/vscode v1.150.0など)
+* README のライセンスバッジのリンク先を [gnu.org](https://www.gnu.org/) に更新
+
 ## v1.0.21: 2026-12-09
 
 * 利用 npm モジュールを最新化 (textlint v16.1.4、Vite v8.4.2、js-yaml v5.5.1、@types/node v26.6.11 など)

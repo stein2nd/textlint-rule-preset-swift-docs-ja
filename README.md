@@ -1,6 +1,6 @@
 # Textlint Rule Preset for Swift Docs (ja)
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
+[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.12-3c873a.svg)](https://nodejs.org/)
 [![textlint](https://img.shields.io/badge/textlint-16.1-blue.svg)](https://textlint.org/)
 [![Vite](https://img.shields.io/badge/vite-8.4-blue.svg)](https://vite.dev)
