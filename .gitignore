@@ -48,6 +48,7 @@ logs/
 
 # Temporary
 tmp/
+.textlintcache
 
 # Explicitly include prh-rules/swift.yml
 !prh-rules/swift.yml

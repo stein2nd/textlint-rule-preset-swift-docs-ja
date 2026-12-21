@@ -69,6 +69,8 @@ export default {
     prh: {
       rulePaths: [resolve(__dirname, "./prh-rules/swift.yml")],
     },
+    // `prh` と同一実装のエイリアス。既定では `prh` だけを有効化する
+    "swift-docs-ja/prh": false,
     // 「<!-- textlint-disable -->」と「<!-- textlint-enable -->」に挟まれたコメント部分を除外する
     // https://github.com/textlint-filter-rule-comments
     comments: true,

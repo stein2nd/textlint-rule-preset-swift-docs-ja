@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## v1.0.23: 2026-12-21
+
+* `npm run lint` を追加 (`lint:types` / `lint:rules-data` / `lint:text` / `lint:fixtures:ng`、`prelint` で `build`)
+* 開発用に `.textlintrc.json`、`docs/fixtures/`、辞書・PRH 検証スクリプト、PR 向け `lint.yml` を追加
+* `preset-swift-docs-ja: true` 時に `swift-docs-ja/prh` が二重起動しないよう、エイリアスを既定で無効化するよう修正
+* `extract-terms` で `glossary.md` の表区切り行 (`|---|`) を用語として取り込まないよう修正
+
 ## v1.0.22: 2026-12-16
 
 * 利用 npm モジュールを最新化 (Vite v8.4.4、Rolldown v1.5.0、js-yaml v5.6.0、@types/node v26.6.12、@types/vscode v1.150.0など)

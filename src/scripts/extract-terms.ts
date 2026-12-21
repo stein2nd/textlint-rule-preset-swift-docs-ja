@@ -19,7 +19,9 @@ for (const line of lines) {
     const cells = line.split("|").map((c) => c.trim());
     const en = cells[1];
     const ja = cells[2];
-    if (en && ja && en !== "英語" && ja !== "日本語") dict[en] = ja;
+    if (en && ja && en !== "英語" && ja !== "日本語" && !/^-+$/.test(en)) {
+      dict[en] = ja;
+    }
   }
 }
 

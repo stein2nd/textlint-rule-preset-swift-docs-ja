@@ -74,7 +74,7 @@ npx textlint --fix docs/**/*.md
 
 ### 4. 個別ルールの設定
 
-プリセット内の特定のルールに対して、個別に設定を上書きすることができます。以下の2つの方法があります。
+プリセット内の特定のルールに対して、個別に設定を上書きできます。以下の2つの方法があります。
 
 #### 方法1: preset 内でルールを個別に設定する
 
@@ -122,7 +122,7 @@ npx textlint --fix docs/**/*.md
 ### 日本語表現のルール
 
 * **`textlint-rule-no-synonyms`** - 文章中の同義語の表記ゆれをチェック
-* **`textlint-rule-ja-hiragana-keishikimeishi`** - ひらがなで表記したほうが読みやすい形式名詞をチェック
+* **`textlint-rule-ja-hiragana-keishikimeishi`** - `ひらがな` で表記したほうが読みやすい形式名詞をチェック
 * **`textlint-rule-ja-no-abusage`** - よくある日本語の誤用をチェック
 * **`textlint-rule-ja-no-redundant-expression`** - 冗長な表現を禁止
 * **`textlint-rule-max-kanji-continuous-len`** - 漢字が連続する最大文字数を制限する (最大7文字)
@@ -300,9 +300,10 @@ npm run build
 | `npm run dev` | `vite build --watch` でビルド結果を監視更新 | 開発中に継続実行 |
 | `npm run extract` | `glossary.md` から `dict/terminology.json` を再生成 | 用語表を更新した直後 |
 | `npm run watch` | `glossary.md` 監視 + 辞書の自動再生成 | 用語整理を続ける作業中 |
-| `npm run lint` | このリポジトリ向けの案内メッセージを表示 (実文書 lint は利用側プロジェクトで実施) | リリース前の確認メモ用途 |
-| `npm run vscode:package` | `dist/vscode` の依存を入れて `.vsix` を作成 | VSCode 拡張を配布する時 |
-| `npm run prepack` | パッケージ化直前に `build` を実行して公開物を最新化 (`npm pack` / `npm publish` 時に npm が自動実行) | 通常は手動実行不要 |
+| `npm run lint` | TypeScript 型チェック、辞書/PRH 検証、フィクスチャへの textlint（`prelint` で `build`） | PR 前・ルール変更後 |
+| `npm run lint:self` | `README.md` / `CHANGELOG.md` を自分のプリセットで検査（任意） | ドキュメント整備時 |
+| `npm run vscode:package` | `dist/vscode` の依存を入れて `.vsix` を作成 | VSCode 拡張を配布する場合 |
+| `npm run prepack` | パッケージ化直前に `build` を実行して公開物を最新化 (`npm pack` / `npm publish` 時に npm が自動実行) | 通常、手動実行は不要 |
 
 ### 推奨実行順
 
@@ -311,6 +312,7 @@ npm run build
 ```zsh
 npm install
 npm run build
+npm run lint
 ```
 
 用語辞書を更新した場合は、次の順を推奨します。
@@ -333,7 +335,7 @@ npm run vscode:package
 
 ※ ここで、ncu とは [npm-check-updates](https://github.com/raineorshine/npm-check-updates) の略記です。
 
-依存関係の定期更新を行うときは、次の手順で進めると差分管理しやすくなります。
+依存関係の定期更新する場合は、次の手順で進めると差分管理しやすくなります。
 
 1. **作業ツリーを確認する**
    * 先に未コミット変更を整理し、依存更新の差分と混ざらない状態にします。
@@ -341,8 +343,9 @@ npm run vscode:package
    * `ncu` で更新候補を確認し、`ncu -u` で `package.json` を更新します。
 3. **lockfile を再生成する**
    * `npm install` (必要に応じて `npm install --legacy-peer-deps`) を実行し、`package-lock.json` を最新化します。
-4. **ビルド確認**
+4. **ビルド、lint 確認**
    * `npm run build` が成功することを確認します (`dist/`、`index.cjs`、`chunk-*.cjs` は `.gitignore` 対象のため、コミットしません)。
+   * `npm run lint` で型・辞書・フィクスチャの検査が通ることを確認します。
 5. **派生物を更新する (必要時のみ)**
    * 用語更新がある場合は `npm run extract` (または `npm run watch`) を実行します (事前に `npm run build` が必要です)。
    * VSCode 拡張を配布する場合は `npm run vscode:package` を実行します。
@@ -379,6 +382,7 @@ npm run vscode:package
 | `dist/` | ビルド出力 (Git 対象外。`npm run build` で生成) |
 | `dict/` | 生成された用語辞書 |
 | `prh-rules/` | PRH ルール定義ファイル |
+| `docs/fixtures/` | `npm run lint` 用のサンプル Markdown（`ok` / `ng`） |
 
 ## Contributing
 
@@ -416,7 +420,7 @@ npm run vscode:package
 #### ビルドとテスト
 
 * 変更を加えたら、`npm run build` でビルドが正常に完了することを確認してください。
-* 実際の Markdown ファイルに対して `npm run lint` を実行し、ルールが正しく動作することを確認してください。
+* `npm run lint` で型チェック、辞書同期、`docs/fixtures/` の textlint が通ることを確認してください。必要なら `lint:fixtures:ng` 用として `docs/fixtures/ng/` に違反例を追加します。
 * VSCode 拡張を変更した場合は、開発モードで動作確認を行ってください。
 
 #### ドキュメントの更新
