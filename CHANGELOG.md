@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v1.0.24: 2026-12-21
+
+* `.gitignore` を整理し、`.cursor/rules/` だけをリポジトリ共有対象とする (それ以外の `.cursor/` はローカル除外)
+* `.cursor/rules/japanese-locale.mdc` を追加 (エージェント応答の日本語ロケール/中国語混入防止)
+
 ## v1.0.23: 2026-12-21
 
 * `npm run lint` を追加 (`lint:types` / `lint:rules-data` / `lint:text` / `lint:fixtures:ng`、`prelint` で `build`)
