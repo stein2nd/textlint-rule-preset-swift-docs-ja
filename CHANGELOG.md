@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## v1.0.26: 2026-12-31
+
+* LICENSE の GPL テンプレートを置き換え、著作権 (C) `2025 Koutarou ISHIKAWA` とプログラム名を明記
+
 ## v1.0.25: 2026-12-31
 
 * 利用 npm モジュールを最新化 (textlint / `@textlint/kernel` v16.2.6、Vite v8.4.6、js-yaml v5.6.2など)
