@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## v1.0.25: 2026-12-31
+
+* 利用 npm モジュールを最新化 (textlint / `@textlint/kernel` v16.2.6、Vite v8.4.6、js-yaml v5.6.2など)
+* README の textlint バッジを v16.2に更新し、`VSCode 拡張` 表記をエクステンションに統一
+* `version:check:lock` / `version:sync:lock` を追加 (`scripts/sync-package-lock-version.mjs` で `package.json` ↔ `package-lock.json` ルート版を同期)
+
 ## v1.0.24: 2026-12-21
 
 * `.gitignore` を整理し、`.cursor/rules/` だけをリポジトリ共有対象とする (それ以外の `.cursor/` はローカル除外)
@@ -133,7 +139,7 @@
 
 * 初の安定版リリース (`0.0.10` → `1.0.0`)
 * ライセンスを GPL-2.0-or-later から GPL-3.0-or-later に更新
-* VS Code 拡張のバージョンを `1.0.0` に揃え
+* VS Code エクステンションのバージョンを `1.0.0` に揃え
 * ビルド基盤を Vite v8に移行
 * CJS チャンクをルートにコピーする `copy-root-cjs-chunks.mjs` を追加
 * 依存 npm モジュールを最新化

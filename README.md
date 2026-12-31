@@ -2,7 +2,7 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.12-3c873a.svg)](https://nodejs.org/)
-[![textlint](https://img.shields.io/badge/textlint-16.1-blue.svg)](https://textlint.org/)
+[![textlint](https://img.shields.io/badge/textlint-16.2-blue.svg)](https://textlint.org/)
 [![Vite](https://img.shields.io/badge/vite-8.4-blue.svg)](https://vite.dev)
 [![Rolldown](https://img.shields.io/badge/rolldown-1.4-blue.svg)](https://rolldown.rs/)
 
@@ -17,7 +17,7 @@
 | ✅ **textlint プリセット** | Swift 文書に適した日本語表現・用語統一ルールを提供 |
 | 📘 **用語辞書の自動生成** | `glossary.md` から `dict/terminology.json` を自動生成 |
 | 🔁 **自動的な更新監視** | glossary の変更を検知して辞書を再生成 |
-| 💡 **VSCode 拡張** | 翻訳中の英単語に対して訳語をホバー表示 |
+| 💡 **VSCode エクステンション** | 翻訳中の英単語に対して訳語をホバー表示 |
 | ⚡ **Vite + TypeScript 構成** | 高速ビルドと型安全なスクリプト管理 |
 
 ## ⚖️ License
@@ -223,9 +223,9 @@ npm run watch
 
 `glossary.md` の変更を監視し、自動で辞書を再生成します。
 
-## 💡 VSCode 拡張機能
+## 💡 VSCode エクステンション
 
-翻訳作業を効率化する VSCode 拡張も提供しています。
+翻訳作業を効率化する VSCode エクステンションも提供しています。
 
 ### 機能
 
@@ -242,7 +242,7 @@ code --extensionDevelopmentPath=$(pwd)
 
 ### パッケージング
 
-VSCode 拡張機能を `.vsix` ファイルとしてパッケージングするには、以下のコマンドを実行します。
+VSCode エクステンション機能を `.vsix` ファイルとしてパッケージングするには、以下のコマンドを実行します。
 
 ```zsh
 npm run build
@@ -254,7 +254,7 @@ npm run vscode:package
 **注意：**
 * ビルドプロセスで、必要なファイル (`package.json`、`prh-rules`、`dict`、`LICENSE`、`.vscodeignore`) が自動的に `dist/vscode/` にコピーされます
 * パッケージング前に、依存関係 (`js-yaml`) が自動的にインストールされます
-* 生成された `.vsix` ファイルは、VSCode の拡張機能としてインストールできます
+* 生成された `.vsix` ファイルは、VSCode のエクステンション機能としてインストールできます
 
 ## 🛠️ Development
 
@@ -271,7 +271,7 @@ npm install
 npm run build
 ```
 
-その後で `npm run extract` / `npm run watch` (`dist/scripts/` を実行) や、VSCode 拡張の開発 (`dist/vscode/`) に進めます。
+その後で `npm run extract` / `npm run watch` (`dist/scripts/` を実行) や、VSCode エクステンションの開発 (`dist/vscode/`) に進めます。
 
 **npm レジストリから `npm install` する利用者** には影響しません。`npm pack` / `npm publish` 時に `prepack` で `build` が走り、`package.json` の `files` に従って tarball に入ります。
 
@@ -296,18 +296,20 @@ npm run build
 
 | script | 用途 | 実行タイミング |
 |---|---|---|
-| `npm run build` | ライブラリ本体、補助スクリプト、VSCode 拡張を `dist/` にビルドし、ルートの `index.cjs` (必要なら `chunk-*.cjs`) を更新 | ソース変更後、clone 直後、VSCode 拡張のパッケージング前 |
+| `npm run build` | ライブラリ本体、補助スクリプト、VSCode エクステンションを `dist/` にビルドし、ルートの `index.cjs` (必要なら `chunk-*.cjs`) を更新 | ソース変更後、clone 直後、VSCode エクステンションのパッケージング前 |
 | `npm run dev` | `vite build --watch` でビルド結果を監視更新 | 開発中に継続実行 |
 | `npm run extract` | `glossary.md` から `dict/terminology.json` を再生成 | 用語表を更新した直後 |
 | `npm run watch` | `glossary.md` 監視 + 辞書の自動再生成 | 用語整理を続ける作業中 |
 | `npm run lint` | TypeScript 型チェック、辞書/PRH 検証、フィクスチャへの textlint（`prelint` で `build`） | PR 前・ルール変更後 |
 | `npm run lint:self` | `README.md` / `CHANGELOG.md` を自分のプリセットで検査（任意） | ドキュメント整備時 |
-| `npm run vscode:package` | `dist/vscode` の依存を入れて `.vsix` を作成 | VSCode 拡張を配布する場合 |
+| `npm run vscode:package` | `dist/vscode` の依存を入れて `.vsix` を作成 | VSCode エクステンションを配布する場合 |
 | `npm run prepack` | パッケージ化直前に `build` を実行して公開物を最新化 (`npm pack` / `npm publish` 時に npm が自動実行) | 通常、手動実行は不要 |
+| `npm run version:check:lock` | `package.json` の `version` と `package-lock.json` ルート版が一致するか検証 | バージョン bump 後、リリース前 |
+| `npm run version:sync:lock` | 上記のルート版だけ `package-lock.json` に書き戻す (`npm install` しない軽量同期) | `version:check:lock` 失敗時 |
 
 ### 推奨実行順
 
-通常の変更 (preset / script / vscode 拡張) では、次の順が安全です。
+通常の変更 (preset / script / vscode エクステンション) では、次の順が安全です。
 
 ```zsh
 npm install
@@ -323,7 +325,7 @@ npm run extract   # または npm run watch
 npm run build
 ```
 
-VSCode 拡張を配布する場合は、最後に以下を実行します。
+VSCode エクステンションを配布する場合は、最後に以下を実行します。
 
 ```zsh
 npm run vscode:package
@@ -348,7 +350,7 @@ npm run vscode:package
    * `npm run lint` で型・辞書・フィクスチャの検査が通ることを確認します。
 5. **派生物を更新する (必要時のみ)**
    * 用語更新がある場合は `npm run extract` (または `npm run watch`) を実行します (事前に `npm run build` が必要です)。
-   * VSCode 拡張を配布する場合は `npm run vscode:package` を実行します。
+   * VSCode エクステンションを配布する場合は `npm run vscode:package` を実行します。
 6. **差分を確認してコミットする**
    * `package.json` / `package-lock.json` / ソース、`dict` / `prh-rules` など、意図した差分だけが残っているか確認してからコミットします。
 
@@ -378,7 +380,7 @@ npm run vscode:package
 |---|---|
 | `src/preset/` | textlint プリセットの設定 |
 | `src/scripts/` | 用語辞書の生成スクリプト |
-| `src/vscode/` | VSCode 拡張のソース |
+| `src/vscode/` | VSCode エクステンションのソース |
 | `dist/` | ビルド出力 (Git 対象外。`npm run build` で生成) |
 | `dict/` | 生成された用語辞書 |
 | `prh-rules/` | PRH ルール定義ファイル |
@@ -415,13 +417,13 @@ npm run vscode:package
 
 * TypeScript の型定義を適切に使用してください。
 * 既存のコードスタイル (インデント、命名規則など) に従ってください。
-* スクリプト (`src/scripts/`) や VSCode 拡張 (`src/vscode/`) を変更する場合は、TypeScript の型安全性を保つようにしてください。
+* スクリプト (`src/scripts/`) や VSCode エクステンション (`src/vscode/`) を変更する場合は、TypeScript の型安全性を保つようにしてください。
 
 #### ビルドとテスト
 
 * 変更を加えたら、`npm run build` でビルドが正常に完了することを確認してください。
 * `npm run lint` で型チェック、辞書同期、`docs/fixtures/` の textlint が通ることを確認してください。必要なら `lint:fixtures:ng` 用として `docs/fixtures/ng/` に違反例を追加します。
-* VSCode 拡張を変更した場合は、開発モードで動作確認を行ってください。
+* VSCode エクステンションを変更した場合は、開発モードで動作確認を行ってください。
 
 #### ドキュメントの更新
 
